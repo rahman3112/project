@@ -1,0 +1,72 @@
+docker build -t rahman/maven_project:1.0 .
+
+docker run -p 7000:8080 Rahman/maven_project:1.0
+
+
+
+ANOTHER TERMINAL
+docker ps 
+
+docker login 
+
+docker tag Rahman/maven_project:1.0 rahman1528/maven_project:1.0
+
+docker push rahman1528/maven_project:1.0
+
+
+
+REDIS
+docker pull redis 
+
+docker image ls 
+
+docker run -d -p 6363:6363 --name myrediss redis 
+
+docker exec -it myrediss redis-cli
+ping pong 
+
+
+
+STOP CONTAINER
+docker stop 
+
+REMOVE 
+docker rm container_id
+
+LOGS 
+docker logs container_id 
+
+DELETED ONES VIEW 
+docker compose -a
+
+
+
+DOCKER COMPOSE 
+
+version: "3.8"
+
+services:
+  campusmgmt:
+    image: rahman1528/hms   # <-- your DockerHub image
+    container_name: campusmgmt_app
+    ports:
+      - "7079:7079"         # host:container port mapping
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:latest
+    container_name: campusmgmt_mongo
+    ports:
+      - "27017:27017"       # default MongoDB port
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+
+docker-compose up -d
+docker-compose down
+
+docker-compose ps
+docker-compose logs  
